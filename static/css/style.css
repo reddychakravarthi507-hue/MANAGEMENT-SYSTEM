@@ -1,0 +1,108 @@
+:root {
+  --brand-primary: #4f46e5;
+  --brand-primary-dark: #3730a3;
+  --brand-success: #10b981;
+  --brand-warning: #f59e0b;
+  --brand-danger: #ef4444;
+  --brand-info: #0ea5e9;
+}
+
+body {
+  background-color: #f4f6fb;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Navbar */
+.app-navbar {
+  background: linear-gradient(135deg, var(--brand-primary), var(--brand-primary-dark));
+}
+.app-navbar .nav-link {
+  color: rgba(255,255,255,.85);
+}
+.app-navbar .nav-link.active,
+.app-navbar .nav-link:hover {
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Landing hero */
+.landing-hero {
+  background: linear-gradient(135deg, var(--brand-primary), #7c3aed);
+}
+
+/* Feature / stat / quick-link cards */
+.feature-card, .stat-card, .quick-link-card {
+  border-radius: 16px;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.feature-card:hover, .quick-link-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(79, 70, 229, .15) !important;
+}
+.stat-card {
+  border-radius: 14px;
+}
+
+.card {
+  border-radius: 14px;
+}
+
+/* Branch badges */
+.branch-badge {
+  font-size: .75rem;
+  padding: .4em .7em;
+  border-radius: 8px;
+  color: #fff;
+}
+.branch-ece   { background-color: #4f46e5; }
+.branch-cse   { background-color: #0ea5e9; }
+.branch-mech  { background-color: #f59e0b; }
+.branch-eee   { background-color: #10b981; }
+.branch-aiml  { background-color: #ec4899; }
+
+/* Grade badges */
+.grade-badge {
+  font-size: .8rem;
+  padding: .4em .7em;
+  border-radius: 8px;
+  color: #fff;
+}
+.grade-aplus { background-color: #059669; }
+.grade-a     { background-color: #10b981; }
+.grade-b     { background-color: #0ea5e9; }
+.grade-c     { background-color: #f59e0b; }
+.grade-d     { background-color: #f97316; }
+.grade-f     { background-color: #ef4444; }
+
+/* ID card */
+.id-card {
+  background: linear-gradient(160deg, var(--brand-primary), #7c3aed);
+  border-radius: 16px;
+}
+.id-photo {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+}
+
+/* Report header */
+.report-header {
+  background: linear-gradient(135deg, var(--brand-primary-dark), var(--brand-primary));
+}
+
+/* Responsive 5-column grid for branch report cards */
+@media (min-width: 992px) {
+  .col-lg-2-4 {
+    flex: 0 0 auto;
+    width: 20%;
+  }
+}
+
+@media print {
+  .app-navbar, .btn, form { display: none !important; }
+}

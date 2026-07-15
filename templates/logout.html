@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Logout{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card border-0 shadow-sm mt-5 text-center">
+      <div class="card-body p-5">
+        <i class="bi bi-box-arrow-right display-3 text-warning mb-3"></i>
+        <h4 class="fw-bold">Log Out, {{ name }}?</h4>
+        <p class="text-muted">You will be signed out of your SSITS College account.</p>
+        <p class="small text-muted">Auto-logging out in <span id="countdown">10</span> seconds…</p>
+        <div class="d-flex justify-content-center gap-2 mt-4">
+          <a href="{{ url_for('logout_confirm') }}" class="btn btn-danger px-4"><i class="bi bi-check-circle me-1"></i>Yes, Logout</a>
+          <a href="javascript:history.back()" class="btn btn-light px-4">Cancel</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+let seconds = 10;
+const el = document.getElementById('countdown');
+const timer = setInterval(() => {
+  seconds -= 1;
+  el.textContent = seconds;
+  if (seconds <= 0) {
+    clearInterval(timer);
+    window.location.href = "{{ url_for('logout_confirm') }}";
+  }
+}, 1000);
+</script>
+{% endblock %}

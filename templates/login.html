@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <div class="card shadow-sm border-0 mt-4">
+      <div class="card-body p-4 p-md-5">
+        <div class="text-center mb-4">
+          <i class="bi bi-mortarboard-fill display-5 text-primary"></i>
+          <h4 class="mt-2 fw-bold">SSITS College Login</h4>
+        </div>
+
+        <ul class="nav nav-pills nav-justified mb-4" id="roleTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="admin-tab" data-bs-toggle="pill" data-bs-target="#admin-pane" type="button">
+              <i class="bi bi-shield-lock-fill me-1"></i>Admin
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="student-tab" data-bs-toggle="pill" data-bs-target="#student-pane" type="button">
+              <i class="bi bi-person-fill me-1"></i>Student
+            </button>
+          </li>
+        </ul>
+
+        <div class="tab-content">
+          <div class="tab-pane fade show active" id="admin-pane">
+            <form method="POST" action="{{ url_for('login') }}">
+              <input type="hidden" name="role" value="admin">
+              <div class="mb-3">
+                <label class="form-label">Username</label>
+                <input type="text" name="username" class="form-control" placeholder="admin" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+              </div>
+              <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">Login as Admin</button>
+              <p class="text-muted small mt-3 mb-0"><i class="bi bi-info-circle me-1"></i>Default: admin / admin123</p>
+            </form>
+          </div>
+          <div class="tab-pane fade" id="student-pane">
+            <form method="POST" action="{{ url_for('login') }}">
+              <input type="hidden" name="role" value="student">
+              <div class="mb-3">
+                <label class="form-label">Roll Number</label>
+                <input type="text" name="username" class="form-control" placeholder="e.g. 21CSE001" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" name="password" class="form-control" placeholder="YYYY-MM-DD" required>
+              </div>
+              <button type="submit" class="btn btn-success w-100 py-2 fw-semibold">Login as Student</button>
+              <p class="text-muted small mt-3 mb-0"><i class="bi bi-info-circle me-1"></i>Default password is your date of birth (YYYY-MM-DD)</p>
+            </form>
+          </div>
+        </div>
+
+        <div class="text-center mt-4">
+          <a href="{{ url_for('index') }}" class="text-decoration-none small"><i class="bi bi-arrow-left me-1"></i>Back to home</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

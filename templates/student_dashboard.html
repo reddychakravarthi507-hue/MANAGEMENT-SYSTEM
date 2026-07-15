@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}My Dashboard{% endblock %}
+{% block content %}
+<div class="mb-4">
+  <h3 class="fw-bold mb-0">Welcome, {{ student.name }}</h3>
+  <p class="text-muted mb-0">{{ student.roll_number }} &middot; {{ student.branch }} &middot; {{ student.year }} Year &middot; Section {{ student.section }}</p>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="card stat-card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <i class="bi bi-calendar2-check fs-2 text-success"></i>
+        <h3 class="fw-bold mt-2 mb-0">{{ attendance_pct }}%</h3>
+        <p class="text-muted mb-0 small">Attendance</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card stat-card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <i class="bi bi-journal-check fs-2 text-primary"></i>
+        <h3 class="fw-bold mt-2 mb-0">{{ avg_marks }}%</h3>
+        <p class="text-muted mb-0 small">Average Marks</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card stat-card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <i class="bi bi-cash-coin fs-2 text-warning"></i>
+        <h3 class="fw-bold mt-2 mb-0">{{ pending_fees }}</h3>
+        <p class="text-muted mb-0 small">Pending Fees</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card stat-card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <i class="bi bi-award-fill fs-2 text-info"></i>
+        <h3 class="fw-bold mt-2 mb-0">{{ grade_for(avg_marks) }}</h3>
+        <p class="text-muted mb-0 small">Overall Grade</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-3 col-6">
+    <a href="{{ url_for('student_profile') }}" class="text-decoration-none">
+      <div class="card quick-link-card border-0 shadow-sm text-center p-4">
+        <i class="bi bi-person-fill display-6 text-primary mb-2"></i>
+        <h6 class="mb-0">My Profile</h6>
+      </div>
+    </a>
+  </div>
+  <div class="col-md-3 col-6">
+    <a href="{{ url_for('student_attendance') }}" class="text-decoration-none">
+      <div class="card quick-link-card border-0 shadow-sm text-center p-4">
+        <i class="bi bi-calendar2-check display-6 text-success mb-2"></i>
+        <h6 class="mb-0">Attendance</h6>
+      </div>
+    </a>
+  </div>
+  <div class="col-md-3 col-6">
+    <a href="{{ url_for('student_marks') }}" class="text-decoration-none">
+      <div class="card quick-link-card border-0 shadow-sm text-center p-4">
+        <i class="bi bi-journal-check display-6 text-info mb-2"></i>
+        <h6 class="mb-0">Marks</h6>
+      </div>
+    </a>
+  </div>
+  <div class="col-md-3 col-6">
+    <a href="{{ url_for('student_fees') }}" class="text-decoration-none">
+      <div class="card quick-link-card border-0 shadow-sm text-center p-4">
+        <i class="bi bi-cash-coin display-6 text-warning mb-2"></i>
+        <h6 class="mb-0">Fees</h6>
+      </div>
+    </a>
+  </div>
+</div>
+{% endblock %}

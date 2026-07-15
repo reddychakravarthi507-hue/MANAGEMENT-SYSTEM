@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h3 class="fw-bold mb-0">Admin Dashboard</h3>
+    <p class="text-muted mb-0">Overview of SSITS College student data</p>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="card stat-card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <i class="bi bi-people-fill fs-2 text-primary"></i>
+        <h3 class="fw-bold mt-2 mb-0">{{ total_students }}</h3>
+        <p class="text-muted mb-0 small">Total Students</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card stat-card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <i class="bi bi-check-circle-fill fs-2 text-success"></i>
+        <h3 class="fw-bold mt-2 mb-0">{{ attendance_today['Present'] }}</h3>
+        <p class="text-muted mb-0 small">Present Today</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card stat-card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <i class="bi bi-x-circle-fill fs-2 text-danger"></i>
+        <h3 class="fw-bold mt-2 mb-0">{{ attendance_today['Absent'] }}</h3>
+        <p class="text-muted mb-0 small">Absent Today</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card stat-card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <i class="bi bi-cash-coin fs-2 text-warning"></i>
+        <h3 class="fw-bold mt-2 mb-0">{{ pending_fees }}</h3>
+        <p class="text-muted mb-0 small">Pending Fees</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-6">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <h6 class="fw-bold mb-3"><i class="bi bi-diagram-3-fill me-2"></i>Branch Distribution</h6>
+        {% for b in branches %}
+        <div class="d-flex justify-content-between small mb-1">
+          <span class="badge branch-badge branch-{{ b|replace('&','')|lower }}">{{ b }}</span>
+          <span class="fw-semibold">{{ branch_distribution[b] }} students</span>
+        </div>
+        <div class="progress mb-3" style="height:8px;">
+          <div class="progress-bar" role="progressbar"
+               style="width: {{ (branch_distribution[b] / total_students * 100) if total_students else 0 }}%"></div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <h6 class="fw-bold mb-3"><i class="bi bi-lightning-fill me-2"></i>Quick Actions</h6>
+        <div class="d-grid gap-2">
+          <a href="{{ url_for('add_student') }}" class="btn btn-outline-primary text-start"><i class="bi bi-person-plus-fill me-2"></i>Add New Student</a>
+          <a href="{{ url_for('attendance') }}" class="btn btn-outline-success text-start"><i class="bi bi-calendar2-check me-2"></i>Mark Attendance</a>
+          <a href="{{ url_for('marks') }}" class="btn btn-outline-info text-start"><i class="bi bi-journal-check me-2"></i>Enter Marks</a>
+          <a href="{{ url_for('reports') }}" class="btn btn-outline-warning text-start"><i class="bi bi-graph-up me-2"></i>View Reports</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+  <div class="card-body">
+    <h6 class="fw-bold mb-3"><i class="bi bi-clock-history me-2"></i>Recently Added Students</h6>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr><th>Roll No.</th><th>Name</th><th>Branch</th><th>Year</th><th>Section</th></tr>
+        </thead>
+        <tbody>
+          {% for s in recent_students %}
+          <tr>
+            <td>{{ s.roll_number }}</td>
+            <td>{{ s.name }}</td>
+            <td><span class="badge branch-badge branch-{{ s.branch|replace('&','')|lower }}">{{ s.branch }}</span></td>
+            <td>{{ s.year }}</td>
+            <td>{{ s.section }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5" class="text-center text-muted py-3">No students added yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<h3 class="fw-bold mb-4"><i class="bi bi-gear-fill me-2"></i>Settings</h3>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-body p-4">
+        <h6 class="fw-bold mb-3">Profile Settings</h6>
+        <form method="POST">
+          <input type="hidden" name="action" value="update_profile">
+          <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <input type="text" name="full_name" class="form-control" value="{{ admin.full_name or '' }}">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control" value="{{ admin.email or '' }}">
+          </div>
+          <button type="submit" class="btn btn-primary"><i class="bi bi-check-circle me-1"></i>Update Profile</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <h6 class="fw-bold mb-3">Change Password</h6>
+        <form method="POST">
+          <input type="hidden" name="action" value="change_password">
+          <div class="mb-3">
+            <label class="form-label">Current Password</label>
+            <input type="password" name="current_password" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">New Password</label>
+            <input type="password" name="new_password" class="form-control" required minlength="6">
+          </div>
+          <button type="submit" class="btn btn-warning"><i class="bi bi-key-fill me-1"></i>Change Password</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <h6 class="fw-bold mb-3">System Settings</h6>
+        <ul class="list-group list-group-flush mb-3">
+          <li class="list-group-item d-flex justify-content-between px-0">
+            <span>Institution</span><span class="fw-semibold">SSITS College</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between px-0">
+            <span>Branches</span><span class="fw-semibold">{{ BRANCHES if BRANCHES is defined else 'ECE, CSE, MECH, EEE, AI&ML' }}</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between px-0">
+            <span>Database</span><span class="fw-semibold">SQLite (student.db)</span>
+          </li>
+        </ul>
+
+        <h6 class="fw-bold mb-2 mt-4">Database Backup</h6>
+        <p class="text-muted small">Create a backup snapshot of the current database.</p>
+        <form method="POST">
+          <input type="hidden" name="action" value="backup">
+          <button type="submit" class="btn btn-outline-secondary"><i class="bi bi-hdd-fill me-1"></i>Backup Database</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+<h3 class="fw-bold mb-4"><i class="bi bi-person-fill me-2"></i>My Profile</h3>
+
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm id-card text-center text-white">
+      <div class="card-body p-4">
+        <i class="bi bi-mortarboard-fill fs-3"></i>
+        <h6 class="mt-1 mb-3">SSITS College</h6>
+        <div class="id-photo mx-auto mb-3">
+          <i class="bi bi-person-fill"></i>
+        </div>
+        <h5 class="fw-bold mb-0">{{ student.name }}</h5>
+        <p class="mb-1 small">{{ student.roll_number }}</p>
+        <span class="badge branch-badge branch-{{ student.branch|replace('&','')|lower }}">{{ student.branch }}</span>
+        <p class="small mt-2 mb-0">{{ student.year }} Year &middot; Section {{ student.section }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-8">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <h6 class="fw-bold mb-3">Personal Information</h6>
+        <table class="table table-borderless">
+          <tbody>
+            <tr><th class="text-muted" width="180">Roll Number</th><td>{{ student.roll_number }}</td></tr>
+            <tr><th class="text-muted">Full Name</th><td>{{ student.name }}</td></tr>
+            <tr><th class="text-muted">Email</th><td>{{ student.email or '-' }}</td></tr>
+            <tr><th class="text-muted">Phone</th><td>{{ student.phone or '-' }}</td></tr>
+            <tr><th class="text-muted">Branch</th><td>{{ student.branch }}</td></tr>
+            <tr><th class="text-muted">Year</th><td>{{ student.year }}</td></tr>
+            <tr><th class="text-muted">Section</th><td>{{ student.section or '-' }}</td></tr>
+            <tr><th class="text-muted">Date of Birth</th><td>{{ student.dob or '-' }}</td></tr>
+            <tr><th class="text-muted">Gender</th><td>{{ student.gender or '-' }}</td></tr>
+            <tr><th class="text-muted">Address</th><td>{{ student.address or '-' }}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

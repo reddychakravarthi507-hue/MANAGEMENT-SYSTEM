@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Marks{% endblock %}
+{% block content %}
+<h3 class="fw-bold mb-4"><i class="bi bi-journal-check me-2"></i>Marks Management</h3>
+
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <h6 class="fw-bold mb-3">Add Marks</h6>
+        <form method="POST">
+          <div class="mb-3">
+            <label class="form-label">Student *</label>
+            <select name="student_id" class="form-select" required>
+              <option value="" disabled selected>Select student</option>
+              {% for s in students %}
+              <option value="{{ s.id }}">{{ s.roll_number }} — {{ s.name }} ({{ s.branch }})</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Subject *</label>
+            <input type="text" name="subject" class="form-control" placeholder="e.g. Data Structures" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Exam Type *</label>
+            <select name="exam_type" class="form-select" required>
+              {% for e in exam_types %}<option value="{{ e }}">{{ e }}</option>{% endfor %}
+            </select>
+          </div>
+          <div class="row g-2 mb-3">
+            <div class="col-6">
+              <label class="form-label">Marks Obtained *</label>
+              <input type="number" step="0.5" name="marks_obtained" class="form-control" required>
+            </div>
+            <div class="col-6">
+              <label class="form-label">Max Marks *</label>
+              <input type="number" step="0.5" name="max_marks" class="form-control" value="100" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary w-100"><i class="bi bi-check-circle me-1"></i>Save Marks</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-0">
+        <h6 class="fw-bold p-3 pb-0">Recently Added Marks</h6>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr><th>Student</th><th>Subject</th><th>Exam</th><th>Marks</th><th>Grade</th></tr>
+            </thead>
+            <tbody>
+              {% for m in recent_marks %}
+              {% set pct = (m.marks_obtained / m.max_marks * 100) %}
+              <tr>
+                <td>{{ m.roll_number }}<br><small class="text-muted">{{ m.name }}</small></td>
+                <td>{{ m.subject }}</td>
+                <td>{{ m.exam_type }}</td>
+                <td>{{ m.marks_obtained }}/{{ m.max_marks }}</td>
+                <td><span class="badge grade-badge grade-{{ grade_for(pct)|replace('+','plus')|lower }}">{{ grade_for(pct) }}</span></td>
+              </tr>
+              {% else %}
+              <tr><td colspan="5" class="text-center text-muted py-4">No marks recorded yet.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
